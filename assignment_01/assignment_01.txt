@@ -8,6 +8,8 @@ public class Q1 {
 
         int mins = sc.nextInt();
 
+        sc.close();
+        
         int yearUnit = 60 * 24 * 365;
 
         int years = mins / yearUnit;
@@ -16,7 +18,6 @@ public class Q1 {
 
         System.out.println("\n" + mins + " minutes is approximately " + years + " years and " + days + " days");
 
-        sc.close();
     }
 }
 
