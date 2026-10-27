@@ -1,0 +1,87 @@
+import java.util.Scanner;
+
+public class Q1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Give the number of minutes: ");
+
+        int mins = sc.nextInt();
+
+        int yearUnit = 60 * 24 * 365;
+
+        int years = mins / yearUnit;
+
+        int days = (mins % yearUnit) / (60 * 24);
+
+        System.out.println("\n" + mins + " minutes is approximately " + years + " years and " + days + " days");
+
+        sc.close();
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q2 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int a = 2, b = 5, c = 8, d;
+
+        d = ( 2 * b * (c - a) / 3 ) + 7;
+        
+        System.out.println(d);
+
+        sc.close();
+    }
+}
+
+
+public class Q3 {
+    public static void main(String[] args) {
+        int stdId = 1000054943;
+
+        int lastDigit = stdId % 10;
+        int secondLastDigit = ((stdId % 100) - lastDigit) / 10;
+
+        System.out.println(
+            "Last digit:     " + lastDigit + "\n" + 
+            "2nd last digit: " + secondLastDigit
+        );
+    }
+}
+
+
+public class Q4 {
+    public static void main(String[] args) {
+        
+        int len = 10;
+        int wid = 13;
+
+        double diagonal = Math.sqrt(Math.pow(len, 2) + Math.pow(wid, 2));
+        
+        System.out.println(
+            "Diagonal distance of the room " + diagonal
+        );
+
+    }
+}
+
+
+public class Q5 {
+    public static void main(String[] args) {
+        
+        double a = 4.9, b = 9.5, c;
+
+        c = Math.sqrt(Math.pow(a, 2) + Math.pow(b, 2));
+        
+        System.out.println(
+            "Sin(A) = " + (a / c) + "\n" +
+            "Cos(A) = " + (b / c) + "\n" +
+            "Sin(B) = " + (b / c) + "\n" +
+            "Cos(B) = " + (a / c) + "\n"
+        );
+
+    }
+}
