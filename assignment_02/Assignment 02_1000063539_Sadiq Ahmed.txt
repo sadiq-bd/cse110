@@ -99,8 +99,8 @@ public class Q3 {
             min = num3;
         }
 
-        System.err.println("Maximum number is " + max);
-        System.err.println("Minimum number is " + min);
+        System.out.println("Maximum number is " + max);
+        System.out.println("Minimum number is " + min);
 
     }
 }
@@ -185,7 +185,7 @@ public class Q5 {
             }
             
 
-            System.err.print(
+            System.out.print(
                 "The returned amount is "+change+" taka.\n" +
                 "100 taka note: "+note_100+"\n" +
                 "50 taka note: "+note_50+"\n" +

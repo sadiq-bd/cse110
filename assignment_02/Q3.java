@@ -17,7 +17,7 @@ public class Q3 {
         if (num2 > max) {
             max = num2;   
         }
-        
+
         if (num3 > max) {
             max = num3;
         }
@@ -30,8 +30,8 @@ public class Q3 {
             min = num3;
         }
 
-        System.err.println("Maximum number is " + max);
-        System.err.println("Minimum number is " + min);
+        System.out.println("Maximum number is " + max);
+        System.out.println("Minimum number is " + min);
 
     }
 }

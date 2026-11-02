@@ -53,7 +53,7 @@ public class Q5 {
             }
             
 
-            System.err.print(
+            System.out.print(
                 "The returned amount is "+change+" taka.\n" +
                 "100 taka note: "+note_100+"\n" +
                 "50 taka note: "+note_50+"\n" +
