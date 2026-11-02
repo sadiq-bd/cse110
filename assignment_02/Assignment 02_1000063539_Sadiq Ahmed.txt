@@ -1,0 +1,231 @@
+import java.util.Scanner;
+
+public class Q1 {
+    public static void main(String[] args) {
+
+        System.out.print("Enter a number: ");
+
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        sc.close();
+
+        if (num % 5 == 0 && num % 7 == 0) {
+            System.out.println("Invalid: Divisible by both");
+        } else if (num % 5 == 0) {
+            System.out.println("Divisible by 5 Only");
+        } else if (num % 7 == 0) {
+            System.out.println("Divisible by 7 Only");
+        } else {
+            System.out.println("No");
+        }
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q2 {
+    public static void main(String[] args) {
+
+        int unitRate = 15;
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Age: ");
+        int age = sc.nextInt();
+
+        System.out.print("Electricity Consumed: ");
+        int ecUnit = sc.nextInt();
+
+        sc.close();
+
+        double bill = 0;
+        double discount = 0;
+        double scharge = 0;
+
+        if (age <= 18) {
+            bill = unitRate * ecUnit;
+            discount = bill * (20.0 / 100);
+            bill = bill - discount;
+        } else if (age <= 60) {
+            bill = unitRate * ecUnit;
+        } else {
+            bill = unitRate * ecUnit;
+            discount = bill * (10.0 / 100);
+            bill = bill - discount;
+        }
+
+        if (ecUnit > 100) {
+            scharge = bill * (5.0 / 100);
+            bill = bill + scharge;
+        }
+
+        System.out.println("Final Bill: " + bill + " Taka");
+        
+    }
+}
+
+
+
+import java.util.Scanner;
+
+public class Q3 {
+        public static void main(String[] args) {
+
+        System.out.print("Enter 3 numbers one by one: \n");
+
+        Scanner sc = new Scanner(System.in);
+        float num1 = sc.nextFloat();
+        float num2 = sc.nextFloat();
+        float num3 = sc.nextFloat();
+        sc.close();
+
+        float min = num1;
+        float max = num1;
+
+        if (num2 > max) {
+            max = num2;   
+        }
+        
+        if (num3 > max) {
+            max = num3;
+        }
+
+        if (num2 < min) {
+            min = num2;
+        }
+
+        if (num3 < min) {
+            min = num3;
+        }
+
+        System.err.println("Maximum number is " + max);
+        System.err.println("Minimum number is " + min);
+
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q4 {
+    public static void main(String[] args) {
+
+        System.out.print("Enter 3 side of triangle one by one: \n");
+
+        Scanner sc = new Scanner(System.in);
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+        sc.close();
+
+        if (a == b && b == c) {
+            System.out.println("This is a Equilateral triangle");
+        } else if (a == b || b == c || c == a) {
+            System.out.println("This is a Isosceles triangle");
+        } else {
+            System.out.println("This is a Scalene triangle");
+        }
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q5 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the amount the customer need to pay(Taka)");
+        int need = sc.nextInt();
+        System.out.println("Enter the amount, customer gave(Taka)");
+        int gave = sc.nextInt();
+        sc.close();
+
+        int change = gave - need;
+
+        if (change == 0) {
+            System.out.println("The returned amount is 0 taka.");
+        } else if (change < 0) {
+            System.out.println("Please pay " + (-1 * change) + " taka more.");
+        } else {
+            int note_100 = 0;
+            int note_50 = 0;
+            int note_20 = 0;
+            int note_10 = 0;
+            int note_5 = 0;
+            int note_2 = 0;
+            int note_1 = 0;
+
+            int changeLeft = change;
+
+            while (changeLeft > 0) {
+                if (changeLeft >= 100) {
+                    note_100++;
+                    changeLeft -= 100;
+                } else if (changeLeft >= 50) {
+                    note_50++;
+                    changeLeft -= 50;
+                } else if (changeLeft >= 20) {
+                    note_20++;
+                    changeLeft -= 20;
+                } else if (changeLeft >= 10) {
+                    note_10++;
+                    changeLeft -= 10;
+                } else if (changeLeft >= 5) {
+                    note_5++;
+                    changeLeft -= 5;
+                } else if (changeLeft >= 2) {
+                    note_2++;
+                    changeLeft -= 2;
+                } else {
+                    note_1++;
+                    changeLeft -= 1;
+                }
+            }
+            
+
+            System.err.print(
+                "The returned amount is "+change+" taka.\n" +
+                "100 taka note: "+note_100+"\n" +
+                "50 taka note: "+note_50+"\n" +
+                "20 taka note: "+note_20+"\n" +
+                "10 taka note: "+note_10+"\n" +
+                "5 taka coin: "+note_5+"\n" +
+                "2 taka coin: "+note_2+"\n" + 
+                "1 taka coin: "+note_1+"\n"
+            );
+        }
+    }
+}
+
+
+
+import java.util.Scanner;
+
+public class Q6 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Input the 1st number: ");
+        int a = sc.nextInt();
+
+        System.out.print("Input the 2nd number: ");
+        int b = sc.nextInt();
+
+        System.out.print("Input the 3rd number: ");
+        int c = sc.nextInt();
+        
+        sc.close();
+
+        if (a == b && b == c) {
+            System.out.println("All numbers are equal");
+        } else if (a == b || b == c || c == a) {
+            System.out.println("Neither all are equal or different");
+        } else {
+            System.out.println("All numbers are different");
+        }
+    }
+}
+
