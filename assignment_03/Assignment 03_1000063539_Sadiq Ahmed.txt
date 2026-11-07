@@ -1,0 +1,237 @@
+import java.util.Scanner;
+
+public class Q1 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+        sc.close();
+
+        for (int i = 0; i < n + 1; i++) {
+            if (i % 5 == 0 && i % 3 != 0) {
+                System.out.println(i);
+            }
+        }
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q2 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Please Enter number of Herbs (H): ");
+        int herbs = sc.nextInt();
+        System.out.print("Please Enter number of Crystals (C): ");
+        int crystals = sc.nextInt();
+        sc.close();
+
+        int i = 1;
+        herbs -= 3;
+        crystals -= 2;
+
+        while (herbs >= 0 && crystals >= 0) {
+            System.out.printf("Potion-%d created\n", i);
+            System.out.printf("Remaining Herbs: %d, Remaining Crystals: %d\n", herbs, crystals);
+            herbs -= 3;
+            crystals -= 2;
+            i++;
+        }
+
+        System.out.printf("Potions Created: %d\n", i - 1);
+
+        if ((i - 1) % 2 == 0) {
+            System.out.println("Stable Elixir");
+        } else {
+            System.out.println("Volatile Elixir");
+        }
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q3 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Energy (E): ");
+        int E = sc.nextInt();
+        System.out.print("Number of River (N): ");
+        int N = sc.nextInt();
+
+        for (int i = 0; i < N; i++) {
+            System.out.printf("Enter River Distance D%d: ", i + 1);
+            int D = sc.nextInt();
+            if (D > 5) {
+                E -= D / 2;
+            } else {
+                E -= 2;
+            }
+
+            if (E < 0) {
+                System.out.println("Tired at River " + (i+1));
+                break;
+            }
+
+            if (i == N - 1) {
+                System.out.println(
+                    "All Done\n" +
+                    E + " energy Left"
+                );
+            }
+        }
+        sc.close();
+
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q4 {
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+        sc.close();
+
+
+        while (n > 0) {
+            String fm = "%d, ";
+            if (n < 10) {
+                fm = "%d\n";
+            }
+            System.out.printf(
+                fm,
+                n % 10
+            );
+            n = (n - n % 10) / 10;
+        }
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q5 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.printf("Enter the N-digit vault code: ");
+        int code = sc.nextInt();
+        sc.close();
+
+        int N = 1;
+        int divider = 1;
+
+        int tmp = code;
+        while (tmp > 9) {
+            tmp /= 10;
+            N++;
+            divider *= 10;
+        }
+
+        int remainder = code;
+
+        for (int i = N; i > 0; i--) {
+            String comma = ", ";
+            if (i < 2) {
+                comma = "\n";
+            }
+            System.out.print((remainder / divider) + comma);
+            remainder = remainder % divider;
+            divider /= 10;
+        }
+
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q6 {
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+        sc.close();
+
+        int sum = 1;
+
+        for (int i = 2; i < n; i++) {
+            if (n % i == 0) {
+                sum += i;
+            }
+        }
+
+        String isPrime = " ";
+        if (sum > 1 || n <= 1) {
+            isPrime = " not ";
+        }
+        System.out.println(n + " is" + isPrime + "a prime number");
+
+        String isPerfect = " ";
+        if (sum != n || n <= 1) {
+            isPerfect = " not ";
+        }
+        System.out.println(n + " is" + isPerfect + "a perfect number");
+
+    }
+}
+
+
+public class Q7 {
+    public static void main(String[] args) {
+        
+        int sum = 0;
+        for (int i = 1; i <= 600; i++) {
+            if (i % 7 == 0 && i % 9 == 0) {
+                continue;
+            }
+            if (i % 7 == 0 || i % 9 == 0) {
+                sum += i;
+            }
+        }
+
+        System.out.println(sum);
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q8 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter an integer: ");
+        int n = sc.nextInt();
+
+        int pos = 0, neg = 0;
+
+        for (int i = 0; i < n; i++) {
+            System.out.printf("Enter number %d: ", i + 1);
+            if (sc.nextInt() >= 0) {
+                pos++;
+                continue;
+            }
+            neg++;
+        }
+
+        sc.close();
+
+        System.out.println(
+            pos + " Non-negative Numbers\n" +
+            neg + " Negative Numbers\n"
+        );
+
+    }
+}
+
+
