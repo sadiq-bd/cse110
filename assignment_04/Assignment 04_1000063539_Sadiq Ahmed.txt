@@ -1,0 +1,170 @@
+import java.util.Scanner;
+
+public class Q1 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of Weeks, W: ");
+
+        int W = sc.nextInt();
+
+        sc.close();
+
+        int STRL = 0;
+
+        for (int i = 1; i <= W; i++) {
+            int workload = 0;
+            for (int j = 1; j <= i; j++) {
+                workload += j;
+            }
+            STRL -= workload;
+        }
+        
+        System.out.println("STRL= " + STRL);
+        
+    }
+
+}
+
+
+import java.util.Scanner;
+
+public class Q2 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students to check: ");
+
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter student ID: ");
+            int id = sc.nextInt();
+            boolean isLucky = false;
+            for (int j = 0; j <= id; j++) {
+                if (Math.pow(2, j) == id) {
+                    isLucky = true;
+                    break;
+                }
+            }
+            if (isLucky) {
+                System.out.println("Lucky ID");
+            } else {
+                System.out.println("Not Lucky");
+            }
+        }
+
+        sc.close();
+        
+    }
+
+}
+
+
+import java.util.Scanner;
+
+public class Q3 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of days: ");
+
+        int days = sc.nextInt();
+
+        for (int day = 1; day <= days; day++) {
+            System.out.printf("Enter sales for Day %d:\n", day);
+            double sales = 0;
+            int tax_p = 0;
+            for (int j = 1; j <= 3; j++) {
+                sales += sc.nextInt();
+            }
+            if (sales >= 500) {
+                tax_p = 10;
+            } else if (sales >= 200) {
+                tax_p = 5;
+            } else {
+                tax_p = 2;
+            }
+
+            System.out.printf(
+                "Day %d: Total Sales with Tax: %.1f\n", 
+                day,
+                sales + sales * (tax_p / 100.0)
+            );
+        }
+
+        sc.close();
+
+    }
+
+}
+
+
+import java.util.Scanner;
+
+public class Q4 {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Number of Members: ");
+
+        int members = sc.nextInt();
+
+        for (int m = 1; m <= members; m++) {
+            System.out.printf("Exercises for Member-%d: ", m);
+            
+            int exCount = sc.nextInt();
+
+            if (exCount > 3) {
+                exCount = 3;
+                System.out.println("(Can't do more than 3 exercise)");
+            }
+
+            double rawSum = 0;
+            double calSum = 0;
+            int lessThan200 = 0;
+            
+            for (int ex = 1; ex <= exCount; ex++) {
+                System.out.printf("Exercise-%d: ", ex);
+                int cal = sc.nextInt();
+                rawSum += cal;
+                if (cal < 200) {
+                    lessThan200++;
+                }
+                if (cal > 350) {
+                    // 50% bonus
+                    cal += cal * 0.5;
+                }
+                calSum += cal;
+            }
+
+            double rawAvg = rawSum / exCount;
+
+            if (exCount == lessThan200) {
+                // 10% penalty
+                calSum -= calSum * 0.1;
+            }
+
+            if (rawAvg > 400) {
+                // flat 50 bonus for each exercise
+                calSum += 50 * exCount;
+            }
+
+            double calAvg = calSum / exCount;
+
+            System.out.printf(
+                "Average calories earned per day for Member-%d: %.3f\n", 
+                m,
+                calAvg
+            );
+        }
+
+        sc.close();
+
+    }
+
+}
