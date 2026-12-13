@@ -1,0 +1,312 @@
+import java.util.Scanner;
+
+public class Q1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Message: ");
+
+        String msg = sc.nextLine();
+
+        sc.close();
+
+        int max = 0;
+
+        for (int i = 0; i < msg.length(); i++) {
+
+            char ch = msg.charAt(i);
+            int chCode = (int)ch;
+
+            if (chCode >= 48 && chCode <= 57) {
+                int num = chCode - 48;
+                
+                if (i + 1 < msg.length()) {
+                    char nextCh = msg.charAt(i + 1);
+                    int nextChCode = (int) nextCh;
+
+                    if (nextChCode >= 48 && nextChCode <= 57) {
+                        int nextNum = nextChCode - 48;
+                        
+                        int wholeNum = num * 10 + nextNum;
+
+                        if (wholeNum > max) {
+                            max = wholeNum;
+                        }
+                    }
+                }
+            }
+
+        }
+
+        System.out.print("2-Digit PIN: " + max + "\n");
+
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q2 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.nextLine();
+
+        sc.close();
+
+        String rev = "";
+        String vowels = "";
+
+        int A = 65, E = 69, I = 73, O = 79, U = 85;
+        int a = A + 32, e = E + 32, i = I + 32, o = O + 32, u = U + 32;
+
+        for (int idx = 0; idx < s.length(); idx++) {
+
+            char ch = s.charAt(idx);
+            int chCode = (int) ch;
+
+            if (
+                chCode == A || chCode == E || chCode == I || chCode == O || chCode == U
+                || chCode == a || chCode == e || chCode == i || chCode == o || chCode == u
+            ) {
+                vowels += ch;
+            }
+
+        }
+
+        String vowelsRev = "";
+
+        for (int idx = vowels.length() - 1; idx >= 0; idx--) {
+            vowelsRev += vowels.charAt(idx);
+        }
+
+        int vowelsRevIdx = 0;
+
+        for (int idx = 0; idx < s.length(); idx++) {
+
+            char ch = s.charAt(idx);
+            int chCode = (int) ch;
+
+            if (
+                chCode == A || chCode == E || chCode == I || chCode == O || chCode == U
+                || chCode == a || chCode == e || chCode == i || chCode == o || chCode == u
+            ) {
+                rev += vowelsRev.charAt(vowelsRevIdx++);
+            } else {
+                rev += ch;
+            }
+
+        }
+
+        System.out.println(rev);
+
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q3 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Names of the spells:\n");
+
+        String longest = "";
+
+        while (true) {
+
+            String spell = sc.nextLine();
+
+            if (spell.equals("stop")) {
+                break;
+            }
+
+            String filtered = "";
+
+            for (int i = 0; i < spell.length(); i++) {
+                char ch = spell.charAt(i);
+                int chCode = (int) ch;
+                
+                if (chCode >= 65 && chCode <= 90) {
+                    filtered += ch;
+                }
+
+                if (chCode >= 97 && chCode <= 122) {
+                    filtered += (char)(chCode - 32);
+                }
+            }
+
+            if (longest.length() < filtered.length()) {
+                longest = filtered;
+            }
+
+        }
+
+        sc.close();
+
+        int power = 0;
+
+        for (int i = 0; i < longest.length(); i++) {
+            power += (int)longest.charAt(i);
+        }
+
+        System.out.println("Largest Spell : " + longest);
+        System.out.println("Power Level : " + power);
+
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q4 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Fan Message: ");
+
+        String msg = sc.nextLine();
+
+        sc.close();
+
+        String madrid = "madrid", bayern = "bayern";
+        int madridCount = 0, bayernCount = 0;
+
+        String close = "close", destroy = "destroy";
+
+        String sentiment = "Hard to read the fan sentiment";
+
+        for (int i = 0; i < msg.length(); i++) {
+
+            char ch = msg.charAt(i);
+            int chCode = (int)ch;
+
+            if (ch == '!' || ch == ' ' || ch == '.') {
+                continue;
+            }
+
+            if (chCode < 97) {
+                chCode += 32;
+                ch = (char)chCode;
+            }
+
+            if (ch == madrid.charAt(0) && i + madrid.length() <= msg.length()) {
+                int j = 0;
+                for (; j < madrid.length(); j++) {
+                    char nextCh = msg.charAt(i + j);
+                    int nextChCode = (int)nextCh;
+                    if (nextChCode < 97) {
+                        nextChCode += 32;
+                        nextCh = (char)nextChCode;
+                    }
+                    if (madrid.charAt(j) != nextCh) {
+                        break;
+                    }
+                }
+                if (j == madrid.length())
+                    madridCount++;
+            } else if (ch == bayern.charAt(0) && i + bayern.length() <= msg.length()) {
+                int j = 0;
+                for (; j < bayern.length(); j++) {
+                    char nextCh = msg.charAt(i + j);
+                    int nextChCode = (int)nextCh;
+                    if (nextChCode < 97) {
+                        nextChCode += 32;
+                        nextCh = (char)nextChCode;
+                    }
+                    if (bayern.charAt(j) != nextCh) {
+                        break;
+                    }
+                }
+                if (j == bayern.length())
+                    bayernCount++;
+            }
+
+
+            if (ch == close.charAt(0) && i + close.length() <= msg.length()) {
+                int j = 0;
+                for (; j < close.length(); j++) {
+                    char nextCh = msg.charAt(i + j);
+                    int nextChCode = (int)nextCh;
+                    if (nextChCode < 97) {
+                        nextChCode += 32;
+                        nextCh = (char)nextChCode;
+                    }
+                    if (close.charAt(j) != nextCh) {
+                        break;
+                    }
+                }
+                if (j == close.length())
+                    sentiment = "Fan expect a close match";
+            }
+            
+            if (ch == destroy.charAt(0) && i + destroy.length() <= msg.length()) {
+                int j = 0;
+                for (; j < destroy.length(); j++) {
+                    char nextCh = msg.charAt(i + j);
+                    int nextChCode = (int)nextCh;
+                    if (nextChCode < 97) {
+                        nextChCode += 32;
+                        nextCh = (char)nextChCode;
+                    }
+                    if (destroy.charAt(j) != nextCh) {
+                        break;
+                    }
+                }
+                if (j == destroy.length())
+                    sentiment = "Fan expects a dominating victory!";
+            }
+
+
+        }
+
+        if (madridCount == bayernCount) {
+            System.out.println("Neutral");
+        } else if (madridCount > bayernCount) {
+            System.out.println("Madrid Supporter");
+        } else {
+            System.out.println("Bayern Supporter");
+        }
+
+        System.out.println(sentiment);
+
+    }
+}
+
+
+import java.util.Scanner;
+
+public class Q5 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String str = sc.nextLine();
+
+        sc.close();
+
+        int wl = 0;
+
+        int idx = str.length();
+
+        while (idx > 0) {
+
+            idx--;
+
+            if (str.charAt(idx) == ' ') {
+                if (wl < 1) {
+                    continue;
+                } else {
+                    break;
+                }  
+            }
+
+            wl++;
+        }
+
+        System.out.println(wl);
+
+    }
+}
+
+
